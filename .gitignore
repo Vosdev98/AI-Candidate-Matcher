@@ -1,0 +1,49 @@
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+credentials*.json
+plaid.json
+secrets*
+
+# Local data stores (may contain real customer/user records)
+*.db
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+users.json
+
+# Downloaded ML weights + big media - re-fetch, never commit.
+# GitHub rejects any file over 100 MB. BMO's Ollama blobs were 4.7 GB and
+# 1.9 GB, which silently stalled the first run of this script.
+blobs/
+manifests/
+*.onnx
+*.ort
+*.gguf
+*.bin
+*.safetensors
+*.glb
+*.wav
+*.mp3
+*.mp4
+*.zip
+
+# Dependencies / build output - regenerate with install
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+.next/
+.turbo/
+
+# OS / editor
+.DS_Store
+Thumbs.db
